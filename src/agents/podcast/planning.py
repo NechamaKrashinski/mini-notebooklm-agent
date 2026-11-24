@@ -11,7 +11,7 @@ def plan_topic(state: PodcastState) -> dict:
     overview = build_sources_overview(store=store)
     if not overview:
         raise ValueError("No Sources Please add Sources")
-    llm = get_model("planning").with_structured_output(TopicBrief)
+    llm = get_model("planning").with_structured_output(TopicBrief, method="json_schema")
     brief = llm.invoke([
         {"role": "system", "content": PLAN_TOPIC_SYSTEM},
         {"role": "user", "content": PLAN_TOPIC_USER.format(source_overview=overview)}
@@ -21,7 +21,7 @@ def plan_topic(state: PodcastState) -> dict:
 def design_personas(state: PodcastState) -> dict:
     brief = state["brief"]
 
-    llm = get_model("planning").with_structured_output(PodcastCast)
+    llm = get_model("planning").with_structured_output(PodcastCast, method="json_schema")
     cast = llm.invoke([
         {"role": "system", "content": DESIGN_PERSONAS_SYSTEM},
         {"role": "user", "content": DESIGN_PERSONAS_USER.format(topic=brief.topic,angle=brief.angle,target_minutes=brief.target_minutes,arc_beats ="\n".join(brief.arc_beats))}
@@ -31,7 +31,7 @@ def design_personas(state: PodcastState) -> dict:
 def plan_lineup(state: PodcastState) -> dict:
     brief = state["brief"]
 
-    llm = get_model("planning").with_structured_output(Lineup)
+    llm = get_model("planning").with_structured_output(Lineup, method="json_schema")
     lineup = llm.invoke([
         {"role": "system", "content": PLAN_LINEUP_SYSTEM},
         {"role": "user", "content": PLAN_LINEUP_USER.format(topic=brief.topic,angle=brief.angle,target_minutes=brief.target_minutes,arc_beats ="\n".join(brief.arc_beats), cast=format_cast(state["cast"]))}
