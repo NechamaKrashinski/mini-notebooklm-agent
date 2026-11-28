@@ -38,3 +38,6 @@ for key in ("brief", "cast"):
 # lineup is a list of LineupItem, so each item is dumped on its own.
 print("--- lineup ---")
 print(json.dumps([i.model_dump() for i in result["lineup"]], indent=2, ensure_ascii=False))
+print("--- research ---")
+for note in sorted(result.get("research", []), key=lambda n: n.item_index):
+    print(json.dumps(note.model_dump(), indent=2, ensure_ascii=False))
