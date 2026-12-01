@@ -42,4 +42,11 @@ def plan_lineup(state: PodcastState) -> dict:
         for i, item in enumerate(lineup.items)
     ]
 
+    # Every real question needs at least one query; the prompt alone doesn't guarantee it.
+    for i, item in enumerate(items):
+        if item.section in ("opening", "outro"):
+            continue
+        if not item.search_queries:
+            items[i] = item.model_copy(update={"search_queries": [item.question]})
+
     return {"lineup": items} 

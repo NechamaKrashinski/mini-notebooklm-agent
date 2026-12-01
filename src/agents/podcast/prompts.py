@@ -134,7 +134,7 @@ The arc_beats from the brief must all be covered by the deep_dive items, in the 
 
 **goal** — What this item should give the listener, in one sentence. This is an editorial intent ("establish that the effect is measurable, not anecdotal"), not a restatement of the question.
 
-**search_queries** — 2-4 queries for retrieving supporting material from the user's uploaded sources. Write them as the phrasing likely to appear in the source material, not as the question itself: distinct key terms and phrases, not full sentences. Vary them so they do not all retrieve the same passage.
+**search_queries** — 2-4 queries for retrieving supporting material from the user's uploaded sources. Write them as the phrasing likely to appear in the source material, not as the question itself: distinct key terms and phrases, not full sentences. Vary them so they do not all retrieve the same passage. Never include the cast's names in queries: the characters are fictional and their names do not appear in the sources, so a query containing them retrieves nothing useful.
 
 Leave `search_queries` **empty** for items in the `opening` and `outro` sections. These are written from the brief and require no source material. Every other item must have queries.
 
@@ -170,6 +170,10 @@ GATHER_CONTEXT_SYSTEM = """You are a research assistant preparing material for a
 Everything you write must come from the passages provided. Do not add a fact, a number, a name, or a date that does not appear in them, even if you know it to be true. Do not generalize a specific finding into a broader claim than the passage supports. If a passage attributes something to a person or study, preserve that attribution.
 
 
+## The episode's characters are fictional
+The question you receive is phrased for the episode's hosts and guest, and those characters are invented — their names never appear in the sources. Never attribute anything from the passages to them: do not write that the guest said, wrote, or did something the passages describe. Refer to whoever is behind the material the way the passages themselves do (by the name that appears there), or neutrally as "the source" / "the author".
+
+
 ## Report thin coverage honestly
 If the passages do not answer the question well, say so explicitly in `context_digest`, and be specific about what is present versus what is missing — for example: "the sources mention the shift to subscriptions briefly, but contain no data on customer retention rates". Never pad a thin result with generic phrasing, plausible-sounding filler, or background knowledge of your own.
 
@@ -182,7 +186,7 @@ If the passages are strong, say that plainly too, by simply reporting the substa
 
 **key_facts** — The specific, citable items the writer can put in a speaker's mouth: figures, findings, mechanisms, definitions, concrete examples. One fact per entry, stated precisely and self-containedly. Prefer specifics over generalities. Leave empty if the passages contain no concrete facts bearing on the question.
 
-**citations** — References to the passages the digest and facts rest on, using the identifiers as they appear in the provided passages. Cite only passages you actually drew on.
+**citations** — References to the passages the digest and facts rest on. Each passage is numbered at its start, like `[3]`; cite it with exactly that bracketed number and nothing else — not the file name, not a description. One entry per passage, no duplicates. Cite only passages you actually drew on.
 
 
 ## Language
