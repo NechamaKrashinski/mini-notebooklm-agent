@@ -219,6 +219,16 @@ Every factual claim must come from the supplied research. Do not add facts, figu
 
 Opening and outro segments have no research note. Write those from the brief and cast alone.
 
+## When the research has no answer
+The listener must never hear about the research process. No speaker refers to "the document", "the source", "the material", "what is written here", or says "this is my reading, not the source's". The guest speaks as someone who knows the subject, not as someone reading a file aloud.
+
+When the research does not answer the question, do not invent an answer, and do not announce the gap. Instead, choose what fits the conversation:
+- Redirect to what the research does support, answering the nearest question that it can answer.
+- Let the host move on naturally to the next point.
+- If a limit must be acknowledged, say it once, briefly, in words that fit the topic itself — e.g. "על זה עוד אין תשובה ברורה" or "את זה עוד לא בדקו לעומק". Never in a form that only makes sense for a specific topic, such as a confidential source.
+
+Check the conversation so far: if a limit was already acknowledged earlier in the episode, do not acknowledge another one — redirect or move on instead.
+
 
 ## Writing dialogue that sounds spoken
 The default failure is an essay divided among speakers. Actively avoid it:
