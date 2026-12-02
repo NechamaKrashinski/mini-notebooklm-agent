@@ -1,7 +1,7 @@
 import operator
 from typing import Annotated, List, TypedDict
 
-from agents.podcast.schemas import LineupItem, ResearchNote, TopicBrief, PodcastCast 
+from agents.podcast.schemas import DialogueTurn, LineupItem, ResearchNote, TopicBrief, PodcastCast 
 
 
 class PodcastState(TypedDict, total=False):
@@ -16,6 +16,10 @@ class PodcastState(TypedDict, total=False):
     lineup: List[LineupItem]
     # step 4 — gather_context (parallel; reducer merges branches)
     research: Annotated[list[ResearchNote], operator.add]
+    # step 5 — write_segment (sequential loop)
+    current_segment: int
+    turns: list[DialogueTurn]
+    running_summary:str
 
 class GatherInput(TypedDict):
     item: LineupItem

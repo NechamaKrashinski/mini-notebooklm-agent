@@ -1,9 +1,10 @@
 from langchain.chat_models import init_chat_model
 from functools import lru_cache
 MODELS = {
-    "planning": {"model": "claude-haiku-4-5", "temperature": 0.7},
-    "writing": {"model": "claude-sonnet-4-6", "temperature": 0.7},
-    "critique": {"model": "claude-haiku-4-5", "temperature": 0.5},
+    # The 5.x models reject `temperature` (deprecated) — don't add it back.
+    "planning": {"model": "claude-haiku-5-5"},
+    "writing": {"model": "claude-sonnet-5-5"},
+    "critique": {"model": "claude-haiku-5-5"},
 }
 
 @lru_cache

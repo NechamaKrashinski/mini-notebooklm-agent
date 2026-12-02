@@ -12,7 +12,7 @@ class Answer:
     text: str
     sources: list[str]
 
-MODEL = "anthropic:claude-sonnet-4-6"
+MODEL = "anthropic:claude-sonnet-5-5"
 SYSTEM_PROMPT = (
     "You are an assistant for a notebook of source documents. "
     "When the user asks for information about available sources, use the tools. "

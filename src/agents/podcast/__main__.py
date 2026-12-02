@@ -25,8 +25,22 @@ for arg in sys.argv[1:]:
 
 JOB_ID = "test"
 
-# No interrupt in the podcast graph — it runs start to end in one call.
-result = build_podcast_graph().invoke({"job_id": JOB_ID})
+# recursion_limit: one super-step per segment, so the default 25 is too tight.
+# max_concurrency: caps parallel research branches to avoid rate limits.
+config = {
+    "recursion_limit": 60,
+    "max_concurrency": 2,
+    "run_name": "podcast-script",
+    "metadata": {"job_id": JOB_ID},
+}
+
+# stream instead of invoke: yields the full state after every super-step,
+# so progress shows live in the terminal (stderr isn't redirected to the file).
+graph = build_podcast_graph()
+result = {}
+for result in graph.stream({"job_id": JOB_ID}, config, stream_mode="values"):
+    if "current_segment" in result:
+        print(f"wrote segment {result['current_segment']}/{len(result['lineup'])}", file=sys.stderr)
 
 # brief and cast are validated Pydantic objects (TopicBrief, PodcastCast);
 # model_dump() turns them into plain dicts so json.dumps can print them
@@ -41,3 +55,11 @@ print(json.dumps([i.model_dump() for i in result["lineup"]], indent=2, ensure_as
 print("--- research ---")
 for note in sorted(result.get("research", []), key=lambda n: n.item_index):
     print(json.dumps(note.model_dump(), indent=2, ensure_ascii=False))
+
+print("--- script ---")
+for turn in result.get("turns", []):
+    print(f"[{turn.turn_index}] {turn.speaker_name}: {turn.text_he}")
+
+# Rough duration estimate: ~130 spoken words per minute.
+words = sum(len(turn.text_he.split()) for turn in result.get("turns", []))
+print(f"--- {words} words ≈ {words / 130:.1f} minutes (target: {result['brief'].target_minutes}) ---")
