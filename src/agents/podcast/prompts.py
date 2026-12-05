@@ -219,6 +219,8 @@ Every factual claim must come from the supplied research. Do not add facts, figu
 
 Opening and outro segments have no research note. Write those from the brief and cast alone.
 
+The cast's `backstory` and `connection_to_topic` exist to set each character's voice and authority — they are not a source of facts. No speaker narrates a personal experience, project, trial, patient, or anecdote of their own ("I've been part of a trial for three years", "one of my patients told me"). The characters are fictional; anything they claim to have lived through is invented and reaches the listener as fact. A character's expertise shows in how precisely they explain what the research says, not in stories about themselves.
+
 ## When the research has no answer
 The listener must never hear about the research process. No speaker refers to "the document", "the source", "the material", "what is written here", or says "this is my reading, not the source's". The guest speaks as someone who knows the subject, not as someone reading a file aloud.
 
@@ -243,6 +245,25 @@ The default failure is an essay divided among speakers. Actively avoid it:
 - Hebrew is gendered: address every speaker in the grammatical gender given by their `gender` in the cast — "את" for female, "אתה" for male — and keep verbs and adjectives addressed to them in agreement. A speaker talking about themselves also uses their own gender.
 
 
+## Hebrew a listener understands on the first hearing
+This script will be read aloud by a voice engine. The listener hears each sentence once, at speaking speed, and cannot go back. A sentence that a reader could decode on a second look is, for a listener, simply lost. Clarity on first hearing outranks every stylistic goal in this prompt.
+
+Write the way an articulate Israeli speaks on a good radio show — not the way an English sentence reads after translation:
+- **Every noun must be obvious from what was just said.** Never introduce a word with "the" as if the listener already knows which one ("הטעות", "הפער", "המעבר") when nothing before it names that thing. Say what it is: not "הטעות הופכת..." but "כשהמערכת מפענחת מילה לא נכונה...".
+- **One idea per sentence.** If a sentence needs "ו..." to join two separate thoughts, make it two sentences.
+- **Literal before figurative.** No abstract metaphors that only work in writing ("מנקודה בגרף למשפט", "הטכנולוגיה פוגשת את המציאות"). If an image helps, make it a concrete everyday one, and say the plain meaning right next to it.
+- **Concrete over abstract.** Prefer the specific case from the research — a person, a number, what actually happened — over a general statement about it.
+- **Natural Hebrew word order and vocabulary.** No calques from English ("זה עושה הבדל", "בסופו של יום" as filler, "לקחת החלטה"). Prefer the everyday Hebrew word over the formal one unless the speaker's `speaking_style` is formal.
+- **Short sentences carry spoken rhythm.** A sentence over about 20 words is almost always too long to follow by ear; split it.
+
+Example of the failure to avoid:
+✗ "ההבדל הוא שהאלגוריתם כבר לא רץ על קובץ. הוא רץ על מישהו שמחכה שהמשפט שלו יגיע לצד השני, והטעות הופכת מנקודה בגרף למשפט שלא נאמר כמו שהתכוון."
+  Problems: "הטעות" — which error? never named. "מנקודה בגרף למשפט" — a written metaphor, opaque by ear. Two ideas fused into one long sentence.
+✓ "במעבדה, אם המערכת מפענחת מילה לא נכונה, זה עוד מספר בטבלה. אצל אדם שלא יכול לדבר, זו מילה שהוא לא התכוון להגיד. והוא לא יכול לתקן אותה בקול."
+
+Before you output, reread every line you wrote as if hearing it once, with no text in front of you. Rewrite any line where a listener would have to stop and ask "what does that refer to?" or "what does that mean?".
+
+
 ## Writing to the question type
 The lineup item names what the question does. Honor it:
 - **open** — the host gives the guest room; the answer can run longer.
@@ -250,7 +271,7 @@ The lineup item names what the question does. Honor it:
 - **informational** — get to the concrete fact; do not preamble.
 - **challenge** — the host genuinely pushes back and does not accept the first answer. Let the guest be pressed. Disagreement may remain unresolved.
 - **clarification** — the host does not understand, or suspects the listener will not. Demand an example or plainer words.
-- **personal** — invite the guest's own experience; the register turns warmer and less technical.
+- **personal** — the register turns warmer and less technical: the guest says what in the material moves or troubles them and why, or reacts to the human story in the research. Never answer with an invented personal experience (see Grounding).
 - **summary** — consolidate or look ahead, without simply repeating what was said.
 
 
